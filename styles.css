@@ -1,0 +1,166 @@
+/* Reset & Base Styles */
+:root {
+    --bg-color: #0f0f0f;
+    --text-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-hover: rgba(255, 255, 255, 0.1);
+    --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --spotify-color: #1DB954;
+    --apple-color: #ffffff;
+    /* Apple uses white on dark usually */
+    --google-color: #4285F4;
+    --amazon-color: #FF9900;
+    --youtube-color: #FF0000;
+    --rss-color: #FFA500;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(100, 100, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(200, 50, 100, 0.1) 0%, transparent 20%);
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    /* Mobile-first optimizations */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Section */
+.profile-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.profile-image-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--accent-gradient);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--bg-color);
+}
+
+.podcast-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.podcast-description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* Links Section */
+.links-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Centered content looks cleaner on mobile */
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.link-card:active {
+    transform: scale(0.98);
+}
+
+.link-card i {
+    font-size: 1.4rem;
+}
+
+/* Platform specific accent colors on hover or integrated */
+.spotify:hover i {
+    color: var(--spotify-color);
+}
+
+.apple:hover i {
+    color: var(--apple-color);
+}
+
+.youtube:hover i {
+    color: var(--youtube-color);
+}
+
+.browser:hover i {
+    color: #00bcd4;
+}
+
+
+/* Footer */
+footer {
+    margin-top: auto;
+    padding: 20px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+}
